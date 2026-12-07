@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>Percentual de crianças de 0 a 3 anos atendidas — Criança Feliz · Vale do Paraíso/RO</title>
+<meta name="description" content="Percentual das crianças de 0 a 3 anos cadastradas no Cadastro Único atendidas pelo Programa Primeira Infância no SUAS / Criança Feliz em Vale do Paraíso/RO, de julho de 2020 a setembro de 2026. Fonte: MDS — VisData.">
+<style>
+  :root{
+    color-scheme: light dark;
+    /* Paleta: Creme Quente 60% (fundo), Oliva Profundo 30% (estrutura), Laranja Tijolo #D8492E 10% (destaque) */
+    --bg:#f0e6d0;
+    --surface:#faf5ea;
+    --surface-deep:#e6d9bc;
+    --text:#33351f;
+    --dim:#6f6a55;
+    --border:#d8c9a8;
+    --accent:#4a5a2e;
+    --accent-deep:#35421f;
+    --accent-ink:#ffffff;
+    --brick:#d8492e;
+    --radius:12px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1e1c12;
+      --surface:#292619;
+      --surface-deep:#38331f;
+      --text:#f2ecd9;
+      --dim:#b3ab8f;
+      --border:#4a4429;
+      --accent:#a9bc72;
+      --accent-deep:#c3d48f;
+      --accent-ink:#23250f;
+      --brick:#f0735c;
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:16px;line-height:1.5;
+  }
+  .font-display{font-family:Palatino,"Palatino Linotype","Book Antiqua",Georgia,serif}
+  main{max-width:768px;margin:0 auto;padding:0 16px 40px}
+  @media (min-width:640px){main{padding:0 24px 48px}}
+
+  header{padding-top:24px}
+  .kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--brick)}
+  h1{font-size:30px;line-height:1.2;font-weight:600;margin-top:8px}
+  @media (min-width:640px){h1{font-size:36px}}
+  .lede{margin-top:8px;font-size:14px;color:var(--dim);max-width:62ch}
+
+  section.card{background:var(--surface);border-radius:var(--radius);padding:20px;margin-top:16px}
+  @media (min-width:640px){section.card{padding:24px}}
+  section.card h2{font-size:20px;font-weight:600}
+  section.card .sub{margin-top:4px;font-size:14px;color:var(--dim)}
+
+  /* Hero */
+  .hero-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px}
+  .hero-head h2{font-size:14px;font-weight:600;color:var(--dim)}
+  .hero-head h2 strong{color:var(--text)}
+  .hero-value{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 16px;margin-top:12px}
+  .hero-value .big{font-size:60px;line-height:1;font-weight:600;color:var(--brick)}
+  .hero-value .cap{padding-bottom:6px;font-size:14px;color:var(--dim);max-width:26ch}
+  .hero-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  .hero-split .lbl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--dim)}
+  .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+  .dot.brick{background:var(--brick)} .dot.olive{background:var(--accent)}
+  .hero-split .num{font-size:30px;font-weight:600;margin-top:4px}
+  .hero-split .unit{font-size:12px;color:var(--dim)}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;border-top:1px solid var(--border);margin-top:20px;padding-top:16px}
+  @media (min-width:640px){dl.stats{grid-template-columns:repeat(4,1fr)}}
+  dl.stats dt{font-size:12px;color:var(--dim)}
+  dl.stats dd{margin-top:2px;font-size:14px;font-weight:600}
+  .note{margin-top:16px;font-size:12px;line-height:1.6;color:var(--dim)}
+
+  /* Year filter */
+  .filter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:32px}
+  .filter .flabel{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-right:2px}
+  .chip{
+    border:1px solid transparent;border-radius:999px;padding:8px 14px;min-height:36px;
+    font-size:14px;font-weight:500;cursor:pointer;
+    background:var(--surface);color:var(--accent-deep);
+    font-family:inherit;
+  }
+  .chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .chip:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+
+  /* Charts */
+  .chart-wrap{margin-top:16px;position:relative}
+  svg.chart{display:block;width:100%;height:auto}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:10px;font-size:12px;color:var(--dim)}
+  .legend span{display:inline-flex;align-items:center;gap:7px}
+  .swatch{display:inline-block;width:14px;height:10px;border-radius:2px;flex:none}
+  .tooltip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--text);color:var(--bg);border-radius:8px;padding:8px 10px;
+    font-size:12px;line-height:1.5;white-space:nowrap;z-index:5;
+    transform:translate(-50%,calc(-100% - 10px));
+  }
+  .tooltip b{font-size:13px}
+  .tooltip .tt-dim{opacity:.75}
+
+  /* Tables */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-top:16px}
+  th,td{padding:8px 6px;border-bottom:1px solid var(--border);vertical-align:top}
+  thead th{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .rowhead{text-align:left;font-weight:500}
+  .rowhead .sub2,.cellsub{display:block;font-size:12px;font-weight:400;color:var(--dim)}
+  .strong{font-weight:600}
+  .gap-note{font-size:12px;font-style:italic;color:var(--dim)}
+  @media (max-width:480px){
+    table{font-size:13px}
+    th,td{padding:7px 4px}
+  }
+
+  footer{margin-top:24px;padding:0 4px;font-size:12px;line-height:1.7;color:var(--dim)}
+  footer a{color:var(--accent-deep);font-weight:500}
+  a{display:inline-block;padding:2px 0}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="kicker">Programa Primeira Infância no SUAS · Criança Feliz</p>
+    <h1 class="font-display">Crianças de 0 a 3 anos atendidas em Vale do Paraíso/RO</h1>
+    <p class="lede">Percentual das crianças de 0 a 3 anos cadastradas no Cadastro Único que são atendidas pelo programa, a cada mês, de julho de 2020 a setembro de 2026.</p>
+  </header>
+
+  <!-- Último mês -->
+  <section class="card" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <h2 id="hero-title">Último mês com percentual · <strong>setembro de 2026</strong></h2>
+    </div>
+    <div class="hero-value">
+      <span class="big font-display">38,86%</span>
+      <span class="cap">das crianças de 0 a 3 anos do Cadastro Único atendidas</span>
+    </div>
+    <div class="hero-split">
+      <div>
+        <p class="lbl"><span class="dot brick"></span>Atendidas pelo programa</p>
+        <p class="num font-display">75</p>
+        <p class="unit">crianças no mês</p>
+      </div>
+      <div>
+        <p class="lbl"><span class="dot olive"></span>Cadastradas no Cadastro Único</p>
+        <p class="num font-display">193</p>
+        <p class="unit">crianças de 0 a 3 anos no mês</p>
+      </div>
+    </div>
+    <dl class="stats">
+      <div>
+        <dt>Média do período</dt>
+        <dd>35,91%</dd>
+      </div>
+      <div>
+        <dt>Maior percentual</dt>
+        <dd>44,72% · ago/2021</dd>
+      </div>
+      <div>
+        <dt>Menor percentual</dt>
+        <dd>3,32% · out/2020</dd>
+      </div>
+      <div>
+        <dt>Meses com percentual</dt>
+        <dd>73</dd>
+      </div>
+    </dl>
+    <p class="note">O percentual é o que o MDS publica: crianças atendidas divididas pelas crianças de 0 a 3 anos cadastradas no Cadastro Único no mesmo mês. A fonte só publica esse percentual a partir de julho de 2020.</p>
+  </section>
+
+  <!-- Filtro por ano -->
+  <div class="filter" role="group" aria-label="Filtrar por ano">
+    <span class="flabel">Ver período:</span>
+    <button type="button" class="chip" data-year="all" aria-pressed="true">Série completa</button>
+    <button type="button" class="chip" data-year="2020" aria-pressed="false">2020</button>
+    <button type="button" class="chip" data-year="2021" aria-pressed="false">2021</button>
+    <button type="button" class="chip" data-year="2022" aria-pressed="false">2022</button>
+    <button type="button" class="chip" data-year="2023" aria-pressed="false">2023</button>
+    <button type="button" class="chip" data-year="2024" aria-pressed="false">2024</button>
+    <button type="button" class="chip" data-year="2025" aria-pressed="false">2025</button>
+    <button type="button" class="chip" data-year="2026" aria-pressed="false">2026</button>
+  </div>
+
+  <!-- Gráfico do percentual -->
+  <section class="card" aria-labelledby="chart1-title">
+    <h2 class="font-display" id="chart1-title">Percentual de crianças atendidas por mês</h2>
+    <p class="sub" id="chart1-note"></p>
+    <div class="chart-wrap">
+      <div id="chart1"></div>
+      <div class="tooltip" id="tip1" role="status"></div>
+    </div>
+  </section>
+
+  <!-- Gráfico cadastradas x atendidas -->
+  <section class="card" aria-labelledby="chart2-title">
+    <h2 class="font-display" id="chart2-title">Cadastradas e atendidas por mês</h2>
+    <p class="sub">As barras mostram os dois números que formam o percentual: crianças de 0 a 3 anos no Cadastro Único e, entre elas, as atendidas pelo Criança Feliz.</p>
+    <div class="chart-wrap">
+      <div id="chart2"></div>
+      <div class="tooltip" id="tip2" role="status"></div>
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--accent)"></span>Cadastradas no Cadastro Único</span>
+      <span><span class="swatch" style="background:var(--brick)"></span>Atendidas pelo programa</span>
+    </div>
+  </section>
+
+  <!-- Resumo por ano -->
+  <section class="card" aria-labelledby="annual-title">
+    <h2 class="font-display" id="annual-title">Resumo por ano</h2>
+    <p class="sub">Médias mensais de cada ano, calculadas sobre os meses com percentual publicado.</p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Ano</th>
+          <th scope="col" class="num">Cadastradas/mês</th>
+          <th scope="col" class="num">Atendidas/mês</th>
+          <th scope="col" class="num">Percentual médio</th>
+          <th scope="col" class="num">Maior percentual</th>
+        </tr>
+      </thead>
+      <tbody id="annual-body"></tbody>
+    </table>
+  </section>
+
+  <!-- Detalhamento mensal -->
+  <section class="card" aria-labelledby="monthly-title">
+    <h2 class="font-display" id="monthly-title">Detalhamento mês a mês</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mês</th>
+          <th scope="col" class="num">Cadastradas</th>
+          <th scope="col" class="num">Atendidas</th>
+          <th scope="col" class="num">Percentual</th>
+        </tr>
+      </thead>
+      <tbody id="monthly-body"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Fonte: Ministério do Desenvolvimento e Assistência Social, Família e Combate à Fome (MDS) — VisData, indicador “Percentual de crianças de 0 a 3 anos, cadastradas no Cadastro Único, atendidas pelo Programa Primeira Infância no SUAS / Criança Feliz”, Vale do Paraíso/RO. Dados consultados em 07/12/2026. <a href="https://visdata.mds.gov.br/vis/data3/v.php?q[]=r6JtZJCvhbBtxKW25rV%2FfmhkhJFpl21kmK19ZnJ1ZXOmaX7KrV%2BOmWSlo5TJ7rJvoqmhrd50iLSYmcrGbqWwqMqew2Zzf21135q5wZxovcKf3aJumOGuoK%2BtcHXsrrpxsk66wqbPXarF4LtUfL5ncbFqbYtXXXfVm8%2BrU8vwuaBcraGt3lm%2Fvaybu4lbqrNllLKFbna2qqfeq7axV1x3oamcdGuOtYeisbWarOKcdnhoXYeNU5xmU8LpsVW5g5ub5ayyiZ2Ow9SYpXiZvufAmXeDqK%2FmtZsR8Zq806KKoZh93r%2Bdnbb44dqsbbKcTYeBlIpwU77pvKdcq5ae2qzBwJiRuNRT2KxToNyxla%2B8p6mZ%2FOe8oJDGhIEt96DC7bxUoK1Vneuirrz61LjUU86iU42brlRvaJao6Kxtr6uSxcWczp6mfeuyoKtohazooL%2BvpI53saXTqpjG7a5Uhbab%2FRunsLeYTcXQU72SdLCbfFR%2Fup6b5%2Fz0r1dzvM2c5GCDwu2wmaq8qpvlWbGzV5DJypTYANq%2B7m2YoWhlWtpZgG6Ym8bUX4qglMHcwKiuqZmb7Fm7vVdwuMWU3bGlzJsQzqqxmKmlWa7CnJu7ypfLsFPN4LmjXJinqeCrrruYTafTnNeinM%2FcbX2qrvjc55y2r1ebxoGGv36Gfaptd66xlqg84K5ufZLDyq3mrW7Z98lmbHlsZ6lven5ogYeRbZptbY2rp28%3D&amp;ag=m&amp;codigo=110180" target="_blank" rel="noreferrer">Ver este indicador no VisData</a></p>
+  </footer>
+</main>
+
+<script>
+"use strict";
+/* Série mensal do VisData (MDS), consultada em 07/12/2026.
+   [referência AAAA-MM, cadastradas, atendidas, percentual]
+   null = não publicado na fonte (nunca tratado como zero). */
+var DATA = [["2020-07",214,56,26.17],["2020-08",214,32,14.95],["2020-09",212,65,30.66],["2020-10",211,7,3.32],["2020-11",207,55,26.57],["2020-12",203,46,22.66],["2021-01",202,73,36.14],["2021-02",205,72,35.12],["2021-03",204,75,36.76],["2021-04",210,73,34.76],["2021-05",205,73,35.61],["2021-06",202,78,38.61],["2021-07",201,88,43.78],["2021-08",199,89,44.72],["2021-09",201,86,42.79],["2021-10",205,85,41.46],["2021-11",206,84,40.78],["2021-12",207,80,38.65],["2022-01",200,84,42.0],["2022-02",199,81,40.7],["2022-03",201,69,34.33],["2022-04",204,72,35.29],["2022-05",214,71,33.18],["2022-06",215,86,40.0],["2022-07",217,82,37.79],["2022-08",215,80,37.21],["2022-09",205,80,39.02],["2022-10",216,78,36.11],["2022-11",214,77,35.98],["2022-12",214,69,32.24],["2023-01",220,85,38.64],["2023-02",213,83,38.97],["2023-03",212,88,41.51],["2023-04",211,89,42.18],["2023-05",219,93,42.47],["2023-06",220,92,41.82],["2023-07",222,64,28.83],["2023-08",216,93,43.06],["2023-09",224,95,42.41],["2023-10",223,93,41.7],["2023-11",222,95,42.79],["2023-12",224,94,41.96],["2024-01",224,99,44.2],["2024-02",225,91,40.44],["2024-03",230,95,41.3],["2024-04",231,92,39.83],["2024-05",224,89,39.73],["2024-06",217,61,28.11],["2024-07",220,42,19.09],["2024-08",223,88,39.46],["2024-09",217,92,42.4],["2024-10",221,88,39.82],["2024-11",221,94,42.53],["2024-12",219,92,42.01],["2025-01",216,null,null],["2025-02",216,45,20.83],["2025-03",212,74,34.91],["2025-04",null,79,null],["2025-05",212,35,16.51],["2025-06",215,50,23.26],["2025-07",213,79,37.09],["2025-08",208,77,37.02],["2025-09",207,77,37.2],["2025-10",205,77,37.56],["2025-11",204,77,37.75],["2025-12",210,76,36.19],["2026-01",207,71,34.3],["2026-02",207,73,35.27],["2026-03",204,69,33.82],["2026-04",206,74,35.92],["2026-05",194,75,38.66],["2026-06",196,76,38.78],["2026-07",195,52,26.67],["2026-08",198,76,38.38],["2026-09",193,75,38.86]];
+
+var MESES = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var MESES_ABREV = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+function parts(ref){ var p = ref.split("-"); return { y: +p[0], m: +p[1] }; }
+function fullLabel(ref){ var p = parts(ref); return MESES[p.m-1] + " de " + p.y; }
+function shortLabel(ref){ var p = parts(ref); return MESES_ABREV[p.m-1] + "/" + p.y; }
+function fmtPct(v){ return v.toFixed(2).replace(".", ",") + "%"; }
+function fmtNum(v){ return v.toLocaleString("pt-BR"); }
+function fmtMedia(v){ return v.toLocaleString("pt-BR",{minimumFractionDigits:1, maximumFractionDigits:1}); }
+
+var css = getComputedStyle(document.documentElement);
+function col(name){ return css.getPropertyValue(name).trim(); }
+
+var currentYear = "all";
+function filtered(){
+  if (currentYear === "all") return DATA;
+  return DATA.filter(function(d){ return d[0].slice(0,4) === currentYear; });
+}
+
+/* ---------- Gráfico 1: área do percentual ---------- */
+function renderChart1(){
+  var pts = filtered();
+  var W = 720, H = 300, L = 40, R = 10, T = 26, B = 46;
+  var iw = W - L - R, ih = H - T - B, yMax = 50;
+  var n = pts.length;
+  var x = function(i){ return n === 1 ? L + iw/2 : L + (iw * i) / (n - 1); };
+  var y = function(v){ return T + ih - (v / yMax) * ih; };
+  var s = "";
+  for (var g = 0; g <= 50; g += 10){
+    var gy = y(g);
+    s += '<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="'+col("--border")+'" stroke-width="1"/>';
+    s += '<text x="'+(L-6)+'" y="'+(gy+3.5)+'" text-anchor="end" font-size="11" fill="'+col("--dim")+'">'+g+'%</text>';
+  }
+  var segs = [], cur = [];
+  pts.forEach(function(d,i){ if (d[3] === null){ if (cur.length) segs.push(cur); cur = []; } else cur.push(i); });
+  if (cur.length) segs.push(cur);
+  segs.forEach(function(seg){
+    if (seg.length < 2) return;
+    var line = seg.map(function(i){ return x(i).toFixed(1)+","+y(pts[i][3]).toFixed(1); }).join(" ");
+    var area = x(seg[0]).toFixed(1)+","+y(0)+" " + line + " " + x(seg[seg.length-1]).toFixed(1)+","+y(0);
+    s += '<polygon points="'+area+'" fill="'+col("--accent")+'" opacity="0.28"/>';
+    s += '<polyline points="'+line+'" fill="none" stroke="'+col("--accent-deep")+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+  });
+  var peak = null;
+  pts.forEach(function(d,i){ if (d[3] !== null && (peak === null || d[3] > pts[peak][3])) peak = i; });
+  if (peak !== null){
+    var px = x(peak), py = y(pts[peak][3]);
+    var anchor = px > W - 110 ? "end" : (px < 110 ? "start" : "middle");
+    s += '<circle cx="'+px+'" cy="'+py+'" r="5" fill="'+col("--brick")+'" stroke="'+col("--surface")+'" stroke-width="2"/>';
+    s += '<text x="'+px+'" y="'+(py-12)+'" text-anchor="'+anchor+'" font-size="11.5" font-weight="700" fill="'+col("--brick")+'">Pico: '+fmtPct(pts[peak][3])+'</text>';
+  }
+  pts.forEach(function(d,i){
+    s += '<circle class="hit1" data-i="'+i+'" cx="'+x(i)+'" cy="'+(d[3]===null? T+ih/2 : y(d[3]))+'" r="'+Math.max(7, iw/Math.max(n,1)/2)+'" fill="transparent"/>';
+  });
+  s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="'+col("--border")+'"/>';
+  var step = n > 24 ? 6 : 1;
+  pts.forEach(function(d,i){
+    if (i % step !== 0 && i !== n-1) return;
+    s += '<text transform="rotate(-38 '+x(i)+' '+(T+ih+10)+')" x="'+x(i)+'" y="'+(T+ih+10)+'" text-anchor="end" font-size="10" fill="'+col("--dim")+'">'+shortLabel(d[0])+'</text>';
+  });
+  document.getElementById("chart1").innerHTML =
+    '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de linha do percentual mensal de crianças atendidas">' + s + "</svg>";
+  var note = document.getElementById("chart1-note");
+  if (peak !== null){
+    note.textContent = "Maior percentual do período exibido: " + fullLabel(pts[peak][0]) + ", com " + fmtPct(pts[peak][3]) + ". Meses sem percentual publicado aparecem como interrupção na linha.";
+  } else {
+    note.textContent = "Meses sem percentual publicado aparecem como interrupção na linha.";
+  }
+  bindTip("chart1", "tip1", "hit1", pts, function(d){
+    return "<b>" + fullLabel(d[0]) + "</b><br>Percentual atendido: " +
+      (d[3] === null ? '<span class="tt-dim">sem percentual publicado</span>' : "<b>" + fmtPct(d[3]) + "</b>");
+  });
+}
+
+/* ---------- Gráfico 2: barras cadastradas x atendidas ---------- */
+function renderChart2(){
+  var pts = filtered();
+  var W = 720, H = 320, L = 36, R = 8, T = 14, B = 46;
+  var iw = W - L - R, ih = H - T - B, yMax = 250;
+  var n = pts.length, slot = iw / n, bw = Math.max(1.5, slot * 0.38);
+  var y = function(v){ return T + ih - (v / yMax) * ih; };
+  var s = "";
+  for (var g = 0; g <= yMax; g += 50){
+    var gy = y(g);
+    s += '<line x1="'+L+'" y1="'+gy+'" x2="'+(W-R)+'" y2="'+gy+'" stroke="'+col("--border")+'"/>';
+    s += '<text x="'+(L-6)+'" y="'+(gy+3.5)+'" text-anchor="end" font-size="11" fill="'+col("--dim")+'">'+g+'</text>';
+  }
+  pts.forEach(function(d,i){
+    var cx = L + slot * i + slot / 2;
+    if (d[1] !== null) s += '<rect x="'+(cx-bw-0.5)+'" y="'+y(d[1])+'" width="'+bw+'" height="'+(y(0)-y(d[1]))+'" rx="2" fill="'+col("--accent")+'"/>';
+    if (d[2] !== null) s += '<rect x="'+(cx+0.5)+'" y="'+y(d[2])+'" width="'+bw+'" height="'+(y(0)-y(d[2]))+'" rx="2" fill="'+col("--brick")+'"/>';
+    s += '<rect class="hit2" data-i="'+i+'" x="'+(L + slot*i)+'" y="'+T+'" width="'+slot+'" height="'+ih+'" fill="transparent"/>';
+  });
+  s += '<line x1="'+L+'" y1="'+(T+ih)+'" x2="'+(W-R)+'" y2="'+(T+ih)+'" stroke="'+col("--border")+'"/>';
+  var step = n > 24 ? 6 : 1;
+  pts.forEach(function(d,i){
+    if (i % step !== 0 && i !== n-1) return;
+    var cx = L + slot * i + slot / 2;
+    s += '<text transform="rotate(-38 '+cx+' '+(T+ih+10)+')" x="'+cx+'" y="'+(T+ih+10)+'" text-anchor="end" font-size="10" fill="'+col("--dim")+'">'+shortLabel(d[0])+'</text>';
+  });
+  document.getElementById("chart2").innerHTML =
+    '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfico de barras de crianças cadastradas e atendidas por mês">' + s + "</svg>";
+  bindTip("chart2", "tip2", "hit2", pts, function(d){
+    return "<b>" + fullLabel(d[0]) + "</b><br>Cadastradas: " + (d[1]===null ? '<span class="tt-dim">não publicado</span>' : fmtNum(d[1])) +
+      "<br>Atendidas: " + (d[2]===null ? '<span class="tt-dim">não publicado</span>' : fmtNum(d[2])) +
+      (d[3]===null ? "" : "<br>Percentual: <b>" + fmtPct(d[3]) + "</b>");
+  });
+}
+
+/* ---------- Tooltip ---------- */
+function bindTip(containerId, tipId, cls, pts, htmlFn){
+  var wrap = document.getElementById(containerId).parentElement;
+  var tip = document.getElementById(tipId);
+  var hits = wrap.querySelectorAll("." + cls);
+  function show(el){
+    var d = pts[+el.getAttribute("data-i")];
+    tip.innerHTML = htmlFn(d);
+    var wr = wrap.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var cx = er.left + er.width/2 - wr.left;
+    var cy = er.top - wr.top;
+    tip.style.left = Math.max(70, Math.min(wr.width - 70, cx)) + "px";
+    tip.style.top = Math.max(46, cy) + "px";
+    tip.style.opacity = "1";
+  }
+  function hide(){ tip.style.opacity = "0"; }
+  hits.forEach(function(el){
+    el.addEventListener("pointerenter", function(){ show(el); });
+    el.addEventListener("pointerdown", function(){ show(el); });
+    el.addEventListener("pointerleave", hide);
+  });
+  wrap.addEventListener("pointerleave", hide);
+}
+
+/* ---------- Tabelas ---------- */
+function renderAnnual(){
+  var years = {};
+  DATA.forEach(function(d){
+    var y = d[0].slice(0,4);
+    if (!years[y]) years[y] = [];
+    if (d[3] !== null) years[y].push(d);
+  });
+  var html = "";
+  Object.keys(years).sort().forEach(function(y){
+    var rows = years[y];
+    var avgCad = rows.reduce(function(a,d){return a+d[1];},0)/rows.length;
+    var avgAte = rows.reduce(function(a,d){return a+d[2];},0)/rows.length;
+    var avgPct = rows.reduce(function(a,d){return a+d[3];},0)/rows.length;
+    var peak = rows.reduce(function(a,d){ return d[3] > a[3] ? d : a; }, rows[0]);
+    html += "<tr>" +
+      '<th scope="row" class="rowhead">' + y + '<span class="sub2">' + rows.length + (rows.length===1 ? " mês" : " meses") + " com percentual</span></th>" +
+      '<td class="num">' + fmtMedia(avgCad) + "</td>" +
+      '<td class="num">' + fmtMedia(avgAte) + "</td>" +
+      '<td class="num strong">' + fmtPct(avgPct) + "</td>" +
+      '<td class="num">' + fmtPct(peak[3]) + '<span class="cellsub">' + shortLabel(peak[0]) + "</span></td>" +
+      "</tr>";
+  });
+  document.getElementById("annual-body").innerHTML = html;
+}
+
+function renderMonthly(){
+  var pts = filtered().slice().reverse();
+  var title = document.getElementById("monthly-title");
+  title.textContent = "Detalhamento mês a mês" + (currentYear === "all" ? "" : " · " + currentYear);
+  var html = "";
+  pts.forEach(function(d){
+    html += "<tr>" +
+      '<th scope="row" class="rowhead">' + fullLabel(d[0]) + "</th>" +
+      '<td class="num">' + (d[1]===null ? "—" : fmtNum(d[1])) + "</td>" +
+      '<td class="num">' + (d[2]===null ? "—" : fmtNum(d[2])) + "</td>" +
+      '<td class="num strong">' + (d[3]===null ? '<span class="gap-note">sem percentual na fonte</span>' : fmtPct(d[3])) + "</td>" +
+      "</tr>";
+  });
+  document.getElementById("monthly-body").innerHTML = html;
+}
+
+function renderAll(){
+  renderChart1();
+  renderChart2();
+  renderMonthly();
+}
+
+document.querySelectorAll(".chip").forEach(function(chip){
+  chip.addEventListener("click", function(){
+    currentYear = chip.getAttribute("data-year");
+    document.querySelectorAll(".chip").forEach(function(c){
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderAll();
+  });
+});
+
+if (window.matchMedia){
+  var mq = window.matchMedia("(prefers-color-scheme: dark)");
+  if (mq.addEventListener) mq.addEventListener("change", function(){ renderChart1(); renderChart2(); });
+}
+
+renderAnnual();
+renderAll();
+</script>
+</body>
+</html>
